@@ -1,0 +1,21 @@
+# Build and run the website:  docker compose up --build
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    image: yamama-website:latest
+    container_name: yamama-website
+    ports:
+      - '${PORT:-3000}:3000'
+    restart: unless-stopped
+    # Optimised images are cached here, so they survive restarts.
+    volumes:
+      - image-cache:/app/.next/cache
+    read_only: true
+    tmpfs:
+      - /tmp
+
+volumes:
+  image-cache:

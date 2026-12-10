@@ -1,0 +1,43 @@
+# Files Docker should NOT send to the build. Smaller context = faster, safer builds.
+# The image installs its own dependencies (npm ci) and builds the site itself.
+
+# ─── Dependencies & build output (recreated inside the image) ─
+node_modules
+.next
+out
+build
+*.tsbuildinfo
+next-env.d.ts
+
+# ─── Git & editors ───────────────────────────────────────────
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# ─── Secrets: pass real values with --build-arg / environment ─
+.env
+.env.*
+!.env.example
+
+# ─── Logs, tests, caches ─────────────────────────────────────
+*.log
+npm-debug.log*
+coverage
+playwright-report
+test-results
+.eslintcache
+.turbo
+.vercel
+
+# ─── Docker & docs (not needed to build the site) ────────────
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
+AGENTS.md
+
+# ─── Archives ────────────────────────────────────────────────
+*.zip
