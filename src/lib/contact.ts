@@ -10,9 +10,8 @@ export const whatsappHref = (message?: string): string => {
 };
 
 /** Link that opens the clinic in Google Maps. */
-export const mapsHref = (): string =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.location.mapQuery)}`;
+export const mapsHref = (): string => site.location.mapsUrl;
 
 /** Address of the Google Maps embed (no API key needed). */
 export const mapEmbedSrc = (locale: string): string =>
-  `https://maps.google.com/maps?q=${encodeURIComponent(site.location.mapQuery)}&hl=${locale}&z=${site.location.zoom}&output=embed`;
+  site.location.embedUrl.replaceAll('!1sar!', `!1s${locale}!`);
